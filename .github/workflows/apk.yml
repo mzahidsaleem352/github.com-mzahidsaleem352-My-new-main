@@ -1,3 +1,4 @@
+
 name: Build APK
 on:
   push:
@@ -14,9 +15,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: unzip -q ZahidCircuitLab-phase1.zip
+      - run: unzip -q ZahidCircuitLab-phase2.zip
       - run: gradle -p ZahidCircuitLab testDebugUnitTest assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: debug-apk
+          name: debug-apk-v2
           path: ZahidCircuitLab/app/build/outputs/apk/debug/app-debug.apk
